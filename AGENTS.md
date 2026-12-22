@@ -9,8 +9,9 @@ Porta de entrada dos agentes. Leia antes de qualquer tarefa.
 | Subir tudo, com a seed | `./scripts/subir.sh` |
 | Derrubar tudo | `./scripts/derrubar.sh` |
 | Gates (tipos, lint, testes, documentos) | `./scripts/gates.sh` |
+| Fluxo do avaliador, passos 2 a 16 (exige Node no host e o produto no ar) | `node scripts/fluxo-avaliador.mjs` |
 
-Só exigem Docker. O produto e a API ficam em `http://localhost:8377`. Para rodar outra cópia ao mesmo tempo (worktree, avaliação), defina as duas variáveis em **todos** os comandos:
+Fora o último, só exigem Docker. O produto e a API ficam em `http://localhost:8377`. Para rodar outra cópia ao mesmo tempo (worktree, avaliação), defina as duas variáveis em **todos** os comandos:
 
 ```bash
 COMPOSE_PROJECT_NAME=catraca-f04 CATRACA_PORT=8404 ./scripts/subir.sh
