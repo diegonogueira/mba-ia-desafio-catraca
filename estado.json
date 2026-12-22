@@ -1,0 +1,74 @@
+{
+  "projeto": "Catraca",
+  "statusPossiveis": [
+    "especificada",
+    "em_implementacao",
+    "em_avaliacao",
+    "concluida"
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "nome": "Contas e acesso",
+      "wave": 1,
+      "pasta": "docs/features/F01-contas-e-acesso",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F02",
+      "nome": "Eventos e vitrine",
+      "wave": 2,
+      "pasta": "docs/features/F02-eventos-e-vitrine",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F03",
+      "nome": "Compra e pagamento",
+      "wave": 3,
+      "pasta": "docs/features/F03-compra-e-pagamento",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F04",
+      "nome": "Cancelamento",
+      "wave": 4,
+      "pasta": "docs/features/F04-cancelamento",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F05",
+      "nome": "API de parceiros",
+      "wave": 4,
+      "pasta": "docs/features/F05-api-de-parceiros",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F06",
+      "nome": "Check-in",
+      "wave": 4,
+      "pasta": "docs/features/F06-check-in",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    },
+    {
+      "id": "F07",
+      "nome": "Painel",
+      "wave": 5,
+      "pasta": "docs/features/F07-painel",
+      "status": "especificada",
+      "pr": null,
+      "relatorioMaisRecente": null
+    }
+  ]
+}
