@@ -21,9 +21,9 @@
       "nome": "Eventos e vitrine",
       "wave": 2,
       "pasta": "docs/features/F02-eventos-e-vitrine",
-      "status": "em_avaliacao",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/3",
+      "relatorioMaisRecente": "docs/features/F02-eventos-e-vitrine/avaliacoes/2026-12-22-01-7e43eda.md"
     },
     {
       "id": "F03",
