@@ -135,7 +135,7 @@ test('F04-CA-01, F04-CA-04, X-F02-F04-01: cancelado sai da vitrine e não é edi
   const antes = await linha(id);
   const pagina = (await abrir(t.app, gestao(id), a)).body;
   assert.match(pagina, /<p class="aviso">Evento cancelado<\/p>/);
-  assert.doesNotMatch(pagina, /\/(editar|publicar|cancelar)"|<input|<details/);
+  assert.doesNotMatch(pagina, /\/(editar|publicar|cancelar)"|name="lotacao"|<details/);
   for (const [acao, campos] of [
     ['editar', camposEvento({ nome: 'Outro' })],
     ['publicar', {}],

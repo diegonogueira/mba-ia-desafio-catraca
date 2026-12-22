@@ -2,6 +2,8 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { usuarioLogado } from '../auth/guardas.ts';
 import { secaoCancelamento } from '../cancelamento/secao.ts';
+import { secaoCheckin } from '../checkin/secao.ts';
+import type { MensagemCheckin } from '../checkin/servico.ts';
 import type { Db } from '../db/pool.ts';
 import { formatarData, formatarPreco } from '../ui/formatos.ts';
 import { type Html, html } from '../ui/html.ts';
@@ -21,6 +23,7 @@ export const ROTULO_STATUS: Record<StatusEvento, string> = {
 export type ResultadoGestao = {
   /** Edição rejeitada: o que foi digitado volta ao formulário. */
   valores?: ValoresEvento;
+  checkin?: MensagemCheckin;
 };
 export type ContextoGestao = ResultadoGestao & { db: Db; evento: Evento };
 /** Devolve false quando a seção não se aplica ao estado do evento. */
@@ -45,6 +48,7 @@ ${formularioEvento(`/organizador/eventos/${evento.id}/editar`, 'Salvar', valores
 const secoes: SecaoGestao[] = [
   // Na ordem de exibição, uma por linha.
   secaoPublicacao,
+  secaoCheckin,
   secaoEdicao,
   secaoCancelamento,
 ];
