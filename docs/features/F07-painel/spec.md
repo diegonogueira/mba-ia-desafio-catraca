@@ -4,7 +4,7 @@ Regras: R12, R05. Consome F02: gestão, lotação; F03: ingressos, vagas, preço
 
 ## Decisões
 
-- **Uma consulta agregada** sobre `ingressos`, com `count(*) FILTER` e `sum(...) FILTER` por status. Sem contadores gravados e sem filtro por canal.
+- **Uma consulta agregada** sobre `ingressos`, com `count(*) FILTER` e `sum(...) FILTER` por status. Sem contadores gravados e sem filtro por canal. Estado e lotação do evento saem da mesma consulta: se viessem de uma leitura anterior, um cancelamento ou edição no meio deixaria Vagas disponíveis em desacordo com os outros números.
 - **Check-ins** conta `confirmed` com `checked_in_at` preenchido. Em evento cancelado vai a zero, porque os ingressos passam a `refunded`.
 - **Receita** soma `preco_pago_centavos` dos `confirmed`, nunca o preço atual do evento.
 - **Vagas disponíveis** usa `vagasDisponiveis` de F03, a mesma função da vitrine e da API.
@@ -14,5 +14,5 @@ Regras: R12, R05. Consome F02: gestão, lotação; F03: ingressos, vagas, preço
 
 ```ts
 // src/painel/servico.ts
-calcularPainel(db, evento): Promise<{ confirmados; pendentes; checkins; vagas; receitaCentavos; estornados }>
+calcularPainel(db, eventoId): Promise<{ confirmados; pendentes; checkins; vagas; receitaCentavos; estornados }>
 ```

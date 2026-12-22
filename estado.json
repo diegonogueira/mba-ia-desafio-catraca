@@ -66,9 +66,9 @@
       "nome": "Painel",
       "wave": 5,
       "pasta": "docs/features/F07-painel",
-      "status": "especificada",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/8",
+      "relatorioMaisRecente": "docs/features/F07-painel/avaliacoes/2026-12-22-01-4d80c5d.md"
     }
   ]
 }

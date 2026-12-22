@@ -5,6 +5,7 @@ import { secaoCancelamento } from '../cancelamento/secao.ts';
 import { secaoCheckin } from '../checkin/secao.ts';
 import type { MensagemCheckin } from '../checkin/servico.ts';
 import type { Db } from '../db/pool.ts';
+import { secaoPainel } from '../painel/secao.ts';
 import { formatarData, formatarPreco } from '../ui/formatos.ts';
 import { type Html, html } from '../ui/html.ts';
 import { listaDeErros, pagina, responderErro, responderHtml } from '../ui/layout.ts';
@@ -47,6 +48,7 @@ ${formularioEvento(`/organizador/eventos/${evento.id}/editar`, 'Salvar', valores
 /** Ponto de extensão da página. A seção de cada feature fica na pasta dela. */
 const secoes: SecaoGestao[] = [
   // Na ordem de exibição, uma por linha.
+  secaoPainel,
   secaoPublicacao,
   secaoCheckin,
   secaoEdicao,
