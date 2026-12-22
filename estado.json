@@ -12,9 +12,9 @@
       "nome": "Contas e acesso",
       "wave": 1,
       "pasta": "docs/features/F01-contas-e-acesso",
-      "status": "especificada",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/2",
+      "relatorioMaisRecente": "docs/features/F01-contas-e-acesso/avaliacoes/2026-12-22-01-b4f7a75.md"
     },
     {
       "id": "F02",
