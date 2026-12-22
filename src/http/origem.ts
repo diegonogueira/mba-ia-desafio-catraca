@@ -11,7 +11,9 @@ function mesmaOrigem(origem: string, host: string | undefined): boolean {
  * A API fica de fora porque não usa cookie: a chave é a autenticação.
  */
 export async function recusarOutraOrigem(req: FastifyRequest, reply: FastifyReply) {
-  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || req.routeOptions.url?.startsWith('/api/')) return;
+  // Rota desconhecida não tem `routeOptions.url`.
+  const rota = req.routeOptions.url ?? req.url;
+  if (['GET', 'HEAD', 'OPTIONS'].includes(req.method) || rota.startsWith('/api/')) return;
   const { origin, host } = req.headers;
   if (origin !== undefined && !mesmaOrigem(origin, host)) {
     return responderErro(req, reply, 403, 'Requisição recusada', 'O formulário foi enviado de outro endereço.');

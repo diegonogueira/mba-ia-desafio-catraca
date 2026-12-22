@@ -47,3 +47,51 @@ test('X-F04-F06-01: check-in em evento cancelado pela tela mostra uma mensagem s
   assert.match(gestao.body, /Evento cancelado/);
   assert.equal((await ingressosDo(t.pool, cancelado.id))[0].status, 'refunded');
 });
+
+const CHAVE = { 'x-api-key': 'catraca-parceiro-local' };
+
+async function comprarPelaApi(id: string) {
+  return t.app.inject({
+    method: 'POST',
+    url: `/api/partner/events/${id}/purchases`,
+    headers: CHAVE,
+    payload: { buyerEmail: 'parceiro@example.com', cardNumber: '4000000000000001' },
+  });
+}
+const consultar = async (caminho: string) =>
+  (await t.app.inject({ method: 'GET', url: `/api/partner${caminho}`, headers: CHAVE })).json();
+
+test('X-F05-F06-01: venda da API passa pelo check-in com o code da resposta', async () => {
+  const id = await criarPublicado(t.app, organizador);
+  const { ticketId, code } = (await comprarPelaApi(id)).json();
+  assert.deepEqual(await checkin(id, code), ['Ingresso não confirmado']);
+  await responderGateway(t.pool, id);
+  assert.equal((await consultar(`/tickets/${ticketId}`)).checkedIn, false);
+
+  assert.deepEqual(await checkin(id, code), ['Entrada liberada']);
+  assert.deepEqual(await consultar(`/tickets/${ticketId}`), {
+    ticketId,
+    code,
+    eventId: id,
+    status: 'confirmed',
+    checkedIn: true,
+  });
+});
+
+test('X-F04-F05-01: evento cancelado pela tela sai da API, e as vendas dela são estornadas ou canceladas', async () => {
+  const id = await criarPublicado(t.app, organizador);
+  const confirmado = (await comprarPelaApi(id)).json();
+  await responderGateway(t.pool, id);
+  const pendente = (await comprarPelaApi(id)).json();
+  await enviar(t.app, `/organizador/eventos/${id}/cancelar`, {}, organizador);
+
+  const lista: { id: string }[] = await consultar('/events');
+  assert.ok(!lista.some((evento) => evento.id === id));
+  const recusada = await comprarPelaApi(id);
+  assert.equal(recusada.statusCode, 404);
+  assert.deepEqual(recusada.json(), { error: 'event_not_available' });
+
+  await responderGateway(t.pool, id);
+  assert.equal((await consultar(`/tickets/${confirmado.ticketId}`)).status, 'refunded');
+  assert.equal((await consultar(`/tickets/${pendente.ticketId}`)).status, 'cancelled');
+});
