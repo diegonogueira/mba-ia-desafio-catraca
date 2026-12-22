@@ -1,13 +1,12 @@
 import type { FastifyInstance } from 'fastify';
+import type pg from 'pg';
 import { exigirOrganizador } from '../auth/guardas.ts';
-import { html } from '../ui/html.ts';
-import { pagina, responderHtml } from '../ui/layout.ts';
+import { rotasEventos } from '../eventos/rotas.ts';
 
-/** Área de organizador: a guarda vale para toda rota registrada aqui. */
-export async function rotasOrganizador(app: FastifyInstance) {
+/** Área de organizador: a guarda vale para toda rota registrada aqui, inclusive as das outras features. */
+export async function rotasOrganizador(app: FastifyInstance, { pool }: { pool: pg.Pool }) {
   app.addHook('preHandler', exigirOrganizador);
 
-  app.get('/organizador', async (req, reply) =>
-    responderHtml(reply, pagina(req, 'Meus eventos', html`<p>Você ainda não tem eventos.</p>`)),
-  );
+  // Uma linha por feature.
+  await app.register(rotasEventos, { pool });
 }

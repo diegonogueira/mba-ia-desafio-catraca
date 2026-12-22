@@ -4,6 +4,7 @@ import { type Html, html } from './html.ts';
 const CSS = html`
   body { font: 1rem/1.5 system-ui, sans-serif; margin: 0; color: #1c1c1c; }
   header, main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
+  main { overflow-wrap: anywhere; }
   header { border-bottom: 1px solid #ccc; }
   nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
   nav form { margin: 0; }
@@ -47,6 +48,10 @@ ${corpo}
 </body>
 </html>
 `;
+}
+
+export function listaDeErros(erros: string[]): Html | false {
+  return erros.length > 0 && html`<ul class="erro" role="alert">${erros.map((erro) => html`<li>${erro}</li>`)}</ul>`;
 }
 
 export function responderHtml(reply: FastifyReply, conteudo: Html, status = 200): FastifyReply {

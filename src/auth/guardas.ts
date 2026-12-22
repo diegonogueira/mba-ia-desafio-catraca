@@ -19,3 +19,9 @@ function exigir(papel: Papel, mensagem: string) {
 /** Hooks `preHandler`: visitante vai para o login; o outro papel recebe 403. */
 export const exigirOrganizador = exigir('organizador', 'Esta área é só para organizadores.');
 export const exigirParticipante = exigir('participante', 'Esta página é só para participantes.');
+
+/** Quem está logado, em rota protegida por uma das guardas acima. */
+export function usuarioLogado(req: FastifyRequest): Usuario {
+  if (!req.usuario) throw new Error('rota sem guarda de acesso');
+  return req.usuario;
+}
