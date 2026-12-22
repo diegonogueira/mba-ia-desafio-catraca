@@ -3,6 +3,7 @@ import { after, before, test } from 'node:test';
 import { emTransacao } from '../../src/db/tx.ts';
 import { travarEvento } from '../../src/eventos/repo.ts';
 import { type AppDeTeste, abrir, entrar, enviar, iniciarApp, SEED } from '../apoio/app.ts';
+import { esperarFilaDaTrava } from '../apoio/banco.ts';
 import { camposEvento, criarPublicado, criarRascunho, daquiA } from '../apoio/eventos.ts';
 
 let t: AppDeTeste;
@@ -198,15 +199,7 @@ test('edição e publicação esperam a trava do evento e respeitam o cancelamen
     await emTransacao(t.pool, async (tx) => {
       await travarEvento(tx, id);
       resposta = enviar(t.app, `${gestao(id)}/${acao}`, campos, a);
-      // Só segue quando a requisição já está parada na trava.
-      const limite = Date.now() + 10_000;
-      for (;;) {
-        const { rows } = await t.pool.query(
-          `SELECT count(*)::int AS n FROM pg_stat_activity WHERE datname = current_database() AND wait_event_type = 'Lock'`,
-        );
-        if (rows[0].n > 0) break;
-        assert.ok(Date.now() < limite, 'a requisição não esperou a trava');
-      }
+      await esperarFilaDaTrava(t.pool);
       await tx.query(`UPDATE eventos SET status = 'cancelado' WHERE id = $1`, [id]);
     });
     assert.equal((await resposta)?.statusCode, 409, acao);
