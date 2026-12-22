@@ -6,13 +6,16 @@ import type { DadosEvento } from './validacao.ts';
 export type StatusEvento = 'rascunho' | 'publicado' | 'cancelado';
 export type Evento = DadosEvento & { id: string; organizadorId: string; status: StatusEvento };
 
-const COLUNAS = `id, organizador_id AS "organizadorId", nome, inicio, local, lotacao,
+export const COLUNAS_EVENTO = `id, organizador_id AS "organizadorId", nome, inicio, local, lotacao,
   preco_centavos AS "precoCentavos", status`;
 
 /** `id` vem da URL e pode ser qualquer texto. */
 async function buscar(db: Db, id: string, resto = '', valores: string[] = []): Promise<Evento | null> {
   if (!idValido('evt', id)) return null;
-  const { rows } = await db.query<Evento>(`SELECT ${COLUNAS} FROM eventos WHERE id = $1 ${resto}`, [id, ...valores]);
+  const { rows } = await db.query<Evento>(`SELECT ${COLUNAS_EVENTO} FROM eventos WHERE id = $1 ${resto}`, [
+    id,
+    ...valores,
+  ]);
   return rows[0] ?? null;
 }
 
@@ -34,16 +37,9 @@ export function travarEventoDoDono(tx: pg.PoolClient, id: string, organizadorId:
   return buscar(tx, id, 'AND organizador_id = $2 FOR UPDATE', [organizadorId]);
 }
 
-export async function listarPublicados(db: Db): Promise<Evento[]> {
-  const { rows } = await db.query<Evento>(
-    `SELECT ${COLUNAS} FROM eventos WHERE status = 'publicado' ORDER BY inicio, id`,
-  );
-  return rows;
-}
-
 export async function listarDoOrganizador(db: Db, organizadorId: string): Promise<Evento[]> {
   const { rows } = await db.query<Evento>(
-    `SELECT ${COLUNAS} FROM eventos WHERE organizador_id = $1 ORDER BY inicio, id`,
+    `SELECT ${COLUNAS_EVENTO} FROM eventos WHERE organizador_id = $1 ORDER BY inicio, id`,
     [organizadorId],
   );
   return rows;

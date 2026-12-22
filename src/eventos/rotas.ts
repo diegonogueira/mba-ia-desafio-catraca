@@ -73,6 +73,10 @@ export async function rotasEventos(app: FastifyInstance, { pool }: { pool: pg.Po
       const resultado = await editarEvento(pool, evento.id, evento.organizadorId, dados);
       if (resultado === 'nao_encontrado') return eventoNaoEncontrado(req, reply);
       if (resultado === 'cancelado') return responderConflito(pool, req, reply, evento, SEM_EDICAO);
+      if (resultado === 'lotacao_insuficiente') {
+        const erros = ['A lotação não pode ser menor que as vagas já ocupadas (ingressos pendentes e confirmados).'];
+        return renderizarGestao(pool, req, reply, evento, { status: 422, erros, valores });
+      }
       return reply.redirect(`/organizador/eventos/${evento.id}`);
     }),
   );

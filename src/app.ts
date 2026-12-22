@@ -6,13 +6,20 @@ import { rotasContas } from './auth/rotas.ts';
 import { usuarioDaSessao } from './auth/sessao.ts';
 import { rotasVitrine } from './eventos/vitrine.ts';
 import { recusarOutraOrigem } from './http/origem.ts';
+import { rotasIngressos } from './ingressos/rotas.ts';
 import { rotasOrganizador } from './organizador/rotas.ts';
+import { criarLiquidador } from './pagamento/liquidacao.ts';
 import { responderErro } from './ui/layout.ts';
 
-export type OpcoesApp = { pool: pg.Pool; logger?: boolean };
+export type OpcoesApp = {
+  pool: pg.Pool;
+  /** Conexões só da liquidação, para uma fila de compras não atrasá-la. Sem elas, o gateway não responde. */
+  poolLiquidacao?: pg.Pool;
+  logger?: boolean;
+};
 
-/** Monta o app sem abrir porta. O pool é de quem chama, que também o encerra. */
-export async function buildApp({ pool, logger = false }: OpcoesApp): Promise<FastifyInstance> {
+/** Monta o app sem abrir porta. Os pools são de quem chama, que os encerra depois de fechar o app. */
+export async function buildApp({ pool, poolLiquidacao, logger = false }: OpcoesApp): Promise<FastifyInstance> {
   const app = fastify({ logger });
 
   await app.register(cookie);
@@ -42,7 +49,16 @@ export async function buildApp({ pool, logger = false }: OpcoesApp): Promise<Fas
   });
   await app.register(rotasContas, { pool });
   await app.register(rotasVitrine, { pool });
+  await app.register(rotasIngressos, { pool });
   await app.register(rotasOrganizador, { pool });
+
+  if (poolLiquidacao) {
+    const liquidador = criarLiquidador(poolLiquidacao, (erro, eventoId) =>
+      app.log.error({ err: erro, eventoId }, 'falha ao liquidar cobranças; nova tentativa em seguida'),
+    );
+    app.addHook('onReady', async () => liquidador.iniciar());
+    app.addHook('onClose', () => liquidador.parar());
+  }
 
   return app;
 }
