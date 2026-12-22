@@ -10,6 +10,7 @@ import { rotasIngressos } from './ingressos/rotas.ts';
 import { rotasOrganizador } from './organizador/rotas.ts';
 import { criarLiquidador } from './pagamento/liquidacao.ts';
 import { rotasParceiros } from './parceiros/rotas.ts';
+import { ajustarUrlDaApi } from './parceiros/url.ts';
 import { responderErro } from './ui/layout.ts';
 
 export type OpcoesApp = {
@@ -28,7 +29,7 @@ export async function buildApp({
   chaveParceiro = process.env.PARTNER_API_KEY,
   logger = false,
 }: OpcoesApp): Promise<FastifyInstance> {
-  const app = fastify({ logger });
+  const app = fastify({ logger, rewriteUrl: ajustarUrlDaApi });
 
   await app.register(cookie);
   await app.register(formbody);
@@ -59,7 +60,7 @@ export async function buildApp({
   await app.register(rotasVitrine, { pool });
   await app.register(rotasIngressos, { pool });
   await app.register(rotasOrganizador, { pool });
-  await app.register(rotasParceiros, { prefix: '/api/partner', chave: chaveParceiro });
+  await app.register(rotasParceiros, { prefix: '/api/partner', pool, chave: chaveParceiro });
 
   if (poolLiquidacao) {
     const liquidador = criarLiquidador(poolLiquidacao, (erro, eventoId) =>
