@@ -10,8 +10,9 @@ Porta de entrada dos agentes. Leia antes de qualquer tarefa.
 | Derrubar tudo | `./scripts/derrubar.sh` |
 | Gates (tipos, lint, testes, documentos) | `./scripts/gates.sh` |
 | Fluxo do avaliador, passos 2 a 16 (exige Node no host e o produto no ar) | `node scripts/fluxo-avaliador.mjs` |
+| Conferência da entrega: relatórios, estado e PRs da wave paralela (exige Node, Git e `gh` autenticado) | `node scripts/conferir-entrega.mjs` |
 
-Fora o último, só exigem Docker. O produto e a API ficam em `http://localhost:8377`. Para rodar outra cópia ao mesmo tempo (worktree, avaliação), defina as duas variáveis em **todos** os comandos:
+Os três primeiros só exigem Docker. O produto e a API ficam em `http://localhost:8377`. Para rodar outra cópia ao mesmo tempo (worktree, avaliação), defina as duas variáveis em **todos** os comandos:
 
 ```bash
 COMPOSE_PROJECT_NAME=catraca-f04 CATRACA_PORT=8404 ./scripts/subir.sh
