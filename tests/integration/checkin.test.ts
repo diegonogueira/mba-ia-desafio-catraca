@@ -157,7 +157,7 @@ test('R10: em evento cancelado, código de outro evento segue inválido e os do 
   assert.deepEqual(await ingressosDo(t.pool, id), antes);
 });
 
-test('o campo aparece em rascunho, publicado e cancelado, e a página aberta não traz nenhuma mensagem', async () => {
+test('o campo aparece em rascunho, publicado e cancelado, e a página aberta não traz resposta de check-in', async () => {
   const rascunho = await criarRascunho(t.app, organizador);
   const { id: publicado } = await eventoConfirmado();
   const { id: cancelado } = await eventoConfirmado();
@@ -166,7 +166,12 @@ test('o campo aparece em rascunho, publicado e cancelado, e a página aberta nã
     const { body } = await abrir(t.app, `/organizador/eventos/${id}`, organizador);
     assert.match(body, /<input [^>]*name="codigo"/);
     assert.doesNotMatch(body, /role="status"/);
-    for (const mensagem of MENSAGENS) assert.ok(!body.includes(mensagem), mensagem);
+    // O cancelado traz o aviso de F04, que usa o mesmo texto.
+    const esperadas = id === cancelado ? [CANCELADO] : [];
+    assert.deepEqual(
+      MENSAGENS.filter((mensagem) => body.includes(mensagem)),
+      esperadas,
+    );
   }
   assert.equal(await checkin(rascunho, 'ZZZZZZZZ'), INVALIDO);
 });

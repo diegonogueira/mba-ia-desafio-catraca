@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { usuarioLogado } from '../auth/guardas.ts';
+import { secaoCancelamento } from '../cancelamento/secao.ts';
 import { secaoCheckin } from '../checkin/secao.ts';
 import type { MensagemCheckin } from '../checkin/servico.ts';
 import type { Db } from '../db/pool.ts';
@@ -49,6 +50,7 @@ const secoes: SecaoGestao[] = [
   secaoPublicacao,
   secaoCheckin,
   secaoEdicao,
+  secaoCancelamento,
 ];
 
 export async function renderizarGestao(

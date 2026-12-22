@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import { exigirOrganizador } from '../auth/guardas.ts';
+import { rotasCancelamento } from '../cancelamento/rotas.ts';
 import { rotasCheckin } from '../checkin/rotas.ts';
 import { rotasEventos } from '../eventos/rotas.ts';
 
@@ -10,5 +11,6 @@ export async function rotasOrganizador(app: FastifyInstance, { pool }: { pool: p
 
   // Uma linha por feature.
   await app.register(rotasEventos, { pool });
+  await app.register(rotasCancelamento, { pool });
   await app.register(rotasCheckin, { pool });
 }
