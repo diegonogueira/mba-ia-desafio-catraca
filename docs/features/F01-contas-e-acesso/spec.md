@@ -10,7 +10,7 @@ Regras: R13. Consome: nada. Provê: sessão, papéis, guarda, seed, layout e har
 - **Gates:** `docker-compose.gates.yml`, em projeto Compose separado, com Postgres em memória. Tipos, lint, documentos e testes rodam em paralelo; os containers são removidos ao final, inclusive em falha.
 - **Migrations:** `src/db/migrations/NNN_nome.sql`, aplicadas em ordem, uma vez, sob advisory lock.
 - **Senha:** scrypt com sal por usuário. **Sessão:** token aleatório em cookie `httpOnly`, `SameSite=Lax`; no banco fica só o hash dele. Sair apaga a sessão.
-- **Requisição de outra origem:** POST de formulário com `Origin` diferente do host responde 403.
+- **Requisição de outra origem:** POST de formulário com `Origin` diferente do host, inclusive `null`, responde 403. Sem o cabeçalho, é aceito. As rotas `/api/` ficam de fora: não usam cookie.
 - **Login único** em `/entrar` para os dois papéis. O cadastro grava sempre `participante`.
 
 ## Modelo
@@ -19,7 +19,7 @@ Regras: R13. Consome: nada. Provê: sessão, papéis, guarda, seed, layout e har
 
 ## Rotas
 
-`GET|POST /cadastro`, `GET|POST /entrar`, `POST /sair`, `GET /organizador` (lista vazia até F02), `GET /saude`.
+`GET /` (página inicial, vazia até a vitrine de F02), `GET|POST /cadastro`, `GET|POST /entrar`, `POST /sair`, `GET /organizador` (lista vazia até F02), `GET /saude`.
 
 ## Interface para as outras features
 
@@ -32,6 +32,11 @@ exigirParticipante(req, reply)              // visitante -> 302 /entrar; organiz
 html`...`                                   // escapa toda interpolação
 // src/ui/layout.ts
 pagina(req, titulo, corpo)                  // cabeçalho com navegação por papel
+responderHtml(reply, html, status?)          // envia a página
+responderErro(req, reply, status, titulo, mensagem)
+// src/http/campos.ts
+campo(req.body, nome): string               // ausente ou repetido vira ''
+// src/organizador/rotas.ts                 // rotas registradas aqui já passam pela guarda
 // src/db/tx.ts
 emTransacao(pool, async (tx) => ...)
 ```
