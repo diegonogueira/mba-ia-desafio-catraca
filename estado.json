@@ -39,27 +39,27 @@
       "nome": "Cancelamento",
       "wave": 4,
       "pasta": "docs/features/F04-cancelamento",
-      "status": "em_avaliacao",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/5",
+      "relatorioMaisRecente": "docs/features/F04-cancelamento/avaliacoes/2026-12-22-01-ce3bcbf.md"
     },
     {
       "id": "F05",
       "nome": "API de parceiros",
       "wave": 4,
       "pasta": "docs/features/F05-api-de-parceiros",
-      "status": "em_avaliacao",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/7",
+      "relatorioMaisRecente": "docs/features/F05-api-de-parceiros/avaliacoes/2026-12-22-01-ce3bcbf.md"
     },
     {
       "id": "F06",
       "nome": "Check-in",
       "wave": 4,
       "pasta": "docs/features/F06-check-in",
-      "status": "em_avaliacao",
-      "pr": null,
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "pr": "https://github.com/diegonogueira/mba-ia-desafio-catraca/pull/6",
+      "relatorioMaisRecente": "docs/features/F06-check-in/avaliacoes/2026-12-22-01-ce3bcbf.md"
     },
     {
       "id": "F07",
