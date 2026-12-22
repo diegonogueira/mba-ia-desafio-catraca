@@ -9,17 +9,25 @@ import { recusarOutraOrigem } from './http/origem.ts';
 import { rotasIngressos } from './ingressos/rotas.ts';
 import { rotasOrganizador } from './organizador/rotas.ts';
 import { criarLiquidador } from './pagamento/liquidacao.ts';
+import { rotasParceiros } from './parceiros/rotas.ts';
 import { responderErro } from './ui/layout.ts';
 
 export type OpcoesApp = {
   pool: pg.Pool;
   /** Conexões só da liquidação, para uma fila de compras não atrasá-la. Sem elas, o gateway não responde. */
   poolLiquidacao?: pg.Pool;
+  /** Chave da API de parceiros. Sem ela, vale PARTNER_API_KEY; sem nenhuma das duas, o app não sobe. */
+  chaveParceiro?: string;
   logger?: boolean;
 };
 
 /** Monta o app sem abrir porta. Os pools são de quem chama, que os encerra depois de fechar o app. */
-export async function buildApp({ pool, poolLiquidacao, logger = false }: OpcoesApp): Promise<FastifyInstance> {
+export async function buildApp({
+  pool,
+  poolLiquidacao,
+  chaveParceiro = process.env.PARTNER_API_KEY,
+  logger = false,
+}: OpcoesApp): Promise<FastifyInstance> {
   const app = fastify({ logger });
 
   await app.register(cookie);
@@ -51,6 +59,7 @@ export async function buildApp({ pool, poolLiquidacao, logger = false }: OpcoesA
   await app.register(rotasVitrine, { pool });
   await app.register(rotasIngressos, { pool });
   await app.register(rotasOrganizador, { pool });
+  await app.register(rotasParceiros, { prefix: '/api/partner', chave: chaveParceiro });
 
   if (poolLiquidacao) {
     const liquidador = criarLiquidador(poolLiquidacao, (erro, eventoId) =>
