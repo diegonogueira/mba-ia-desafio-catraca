@@ -2,15 +2,11 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type pg from 'pg';
 import { campo } from '../http/campos.ts';
 import { type Html, html } from '../ui/html.ts';
-import { pagina, responderHtml } from '../ui/layout.ts';
+import { listaDeErros, pagina, responderHtml } from '../ui/layout.ts';
 import { abrirSessao, encerrarSessao } from './sessao.ts';
 import { autenticar, criarUsuario, normalizarEmail, type Papel } from './usuarios.ts';
 
 const INICIO: Record<Papel, string> = { participante: '/', organizador: '/organizador' };
-
-function listaDeErros(erros: string[]): Html | false {
-  return erros.length > 0 && html`<ul class="erro" role="alert">${erros.map((erro) => html`<li>${erro}</li>`)}</ul>`;
-}
 
 function paginaCadastro(req: FastifyRequest, nome = '', email = '', erros: string[] = []): Html {
   return pagina(

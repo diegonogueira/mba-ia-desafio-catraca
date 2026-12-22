@@ -4,10 +4,10 @@ import fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import type pg from 'pg';
 import { rotasContas } from './auth/rotas.ts';
 import { usuarioDaSessao } from './auth/sessao.ts';
+import { rotasVitrine } from './eventos/vitrine.ts';
 import { recusarOutraOrigem } from './http/origem.ts';
 import { rotasOrganizador } from './organizador/rotas.ts';
-import { html } from './ui/html.ts';
-import { pagina, responderErro, responderHtml } from './ui/layout.ts';
+import { responderErro } from './ui/layout.ts';
 
 export type OpcoesApp = { pool: pg.Pool; logger?: boolean };
 
@@ -40,11 +40,9 @@ export async function buildApp({ pool, logger = false }: OpcoesApp): Promise<Fas
     await pool.query('SELECT 1');
     return { status: 'ok' };
   });
-  app.get('/', async (req, reply) =>
-    responderHtml(reply, pagina(req, 'Eventos', html`<p>Nenhum evento à venda no momento.</p>`)),
-  );
   await app.register(rotasContas, { pool });
-  await app.register(rotasOrganizador);
+  await app.register(rotasVitrine, { pool });
+  await app.register(rotasOrganizador, { pool });
 
   return app;
 }
