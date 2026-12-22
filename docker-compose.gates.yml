@@ -1,0 +1,24 @@
+# Ambiente descartável dos gates. Use ./scripts/gates.sh, que define o projeto e limpa tudo no final.
+name: catraca-gates
+
+services:
+  db:
+    image: postgres:18.7-alpine
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off", "-c", "max_connections=300"]
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    tmpfs:
+      - /var/lib/postgresql
+
+  gates:
+    build:
+      context: .
+      target: gates
+    init: true
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PARTNER_API_KEY: catraca-parceiro-local
+    depends_on:
+      - db
