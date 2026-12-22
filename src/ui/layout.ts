@@ -25,6 +25,7 @@ function navegacao(req: FastifyRequest): Html {
   }
   return html`<a href="/">Eventos</a>
     ${usuario.papel === 'organizador' && html`<a href="/organizador">Área do organizador</a>`}
+    ${usuario.papel === 'participante' && html`<a href="/meus-ingressos">Meus ingressos</a>`}
     <span>${usuario.nome}</span>
     <form method="post" action="/sair"><button>Sair</button></form>`;
 }

@@ -12,7 +12,10 @@ export const COLUNAS_EVENTO = `id, organizador_id AS "organizadorId", nome, inic
 /** `id` vem da URL e pode ser qualquer texto. */
 async function buscar(db: Db, id: string, resto = '', valores: string[] = []): Promise<Evento | null> {
   if (!idValido('evt', id)) return null;
-  const { rows } = await db.query<Evento>(`SELECT ${COLUNAS_EVENTO} FROM eventos WHERE id = $1 ${resto}`, [id, ...valores]);
+  const { rows } = await db.query<Evento>(`SELECT ${COLUNAS_EVENTO} FROM eventos WHERE id = $1 ${resto}`, [
+    id,
+    ...valores,
+  ]);
   return rows[0] ?? null;
 }
 
@@ -32,13 +35,6 @@ export function travarEvento(tx: pg.PoolClient, id: string): Promise<Evento | nu
 
 export function travarEventoDoDono(tx: pg.PoolClient, id: string, organizadorId: string): Promise<Evento | null> {
   return buscar(tx, id, 'AND organizador_id = $2 FOR UPDATE', [organizadorId]);
-}
-
-export async function listarPublicados(db: Db): Promise<Evento[]> {
-  const { rows } = await db.query<Evento>(
-    `SELECT ${COLUNAS_EVENTO} FROM eventos WHERE status = 'publicado' ORDER BY inicio, id`,
-  );
-  return rows;
 }
 
 export async function listarDoOrganizador(db: Db, organizadorId: string): Promise<Evento[]> {

@@ -6,6 +6,7 @@ import { rotasContas } from './auth/rotas.ts';
 import { usuarioDaSessao } from './auth/sessao.ts';
 import { rotasVitrine } from './eventos/vitrine.ts';
 import { recusarOutraOrigem } from './http/origem.ts';
+import { rotasIngressos } from './ingressos/rotas.ts';
 import { rotasOrganizador } from './organizador/rotas.ts';
 import { criarLiquidador } from './pagamento/liquidacao.ts';
 import { responderErro } from './ui/layout.ts';
@@ -48,6 +49,7 @@ export async function buildApp({ pool, poolLiquidacao, logger = false }: OpcoesA
   });
   await app.register(rotasContas, { pool });
   await app.register(rotasVitrine, { pool });
+  await app.register(rotasIngressos, { pool });
   await app.register(rotasOrganizador, { pool });
 
   if (poolLiquidacao) {
